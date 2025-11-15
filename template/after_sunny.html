@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainfall Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='after_rainy.css') }}">
+</head>
+<body>
+    <section class="result">
+      <div class="card">
+        <div class="card-image">
+          <img src="{{ url_for('static', filename='sunny.png') }}" alt="Sunny Day">
+        </div>
+        <div class="card-content">
+          <h1>Sunny Day</h1>
+          <p class="date">Predicted for <strong>{{ predicted_date }}</strong></p>
+          {% if input_date %}
+          <p class="sub">Based on weather data for {{ input_date }}</p>
+          {% endif %}
+          <p class="desc">Clear skies ahead. Great time for outdoor plans. Stay hydrated and don’t forget sunscreen.</p>
+          <div class="actions">
+            <a href="{{ url_for('predict') }}" class="btn">Back to Predictor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+</body>
+</html>

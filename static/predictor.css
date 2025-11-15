@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary-color: #00b7c2;
+  --accent-color: #ff7a59;
+  --bg: #0f2027;
+  --bg2: #203a43;
+  --bg3: #2c5364;
+  --card-bg: #ffffff;
+  --text-dark: #1f2937;
+  --muted: #6b7280;
+  --shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  --radius: 14px;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg), var(--bg2), var(--bg3));
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form {
+  background-color: var(--card-bg);
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  padding: 28px 36px;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+
+.form h1 {
+  color: var(--text-dark);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 24px;
+}
+
+.md-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.md-form .form-control, .md-form select {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--text-dark);
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+  background-color: #fff;
+}
+
+.md-form .form-control:focus, .md-form select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 183, 194, 0.2);
+}
+
+.button {
+  padding: 10px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.autofill-container {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.autofill-input-group {
+  flex: 1;
+  min-width: 220px;
+}
+
+.autofill-btn {
+  white-space: nowrap;
+  padding: 10px 20px;
+}
+
+.autofill-note {
+  display: block;
+  color: #6c757d;
+  font-size: 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.predict-button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.predict-button {
+  width: 100%;
+  max-width: 300px;
+}
+
+#prediction-form {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .form {
+    width: min(95vw, 850px);
+    padding: 24px 28px;
+  }
+
+  .form h1 {
+    font-size: 26px;
+  }
+
+  .row {
+    gap: 16px 20px;
+  }
+
+  .autofill-container {
+    gap: 10px;
+  }
+
+  .autofill-input-group {
+    min-width: 180px;
+  }
+
+  .autofill-btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .form {
+    width: 100%;
+    padding: 20px 16px;
+  }
+
+  .form h1 {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 14px 16px;
+  }
+
+  .md-form label {
+    font-size: 12px;
+  }
+
+  .md-form .form-control,
+  .md-form select {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .autofill-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .autofill-input-group {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .autofill-btn {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .autofill-note {
+    font-size: 11px;
+  }
+
+  .button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .predict-button {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .form {
+    padding: 16px 12px;
+  }
+
+  .form h1 {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .row {
+    gap: 12px 14px;
+  }
+
+  .md-form label {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .md-form .form-control,
+  .md-form select {
+    padding: 8px 9px;
+    font-size: 12px;
+  }
+
+  .autofill-btn {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .button {
+    padding: 9px 18px;
+    font-size: 13px;
+  }
+}
